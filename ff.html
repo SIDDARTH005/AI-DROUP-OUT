@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Elite Student Retention Intelligence Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4776E6 0%, #8E54E9 100%);
+            --secondary-gradient: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            --accent-color: #7e57c2;
+            --dark-bg: #1e2030;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --sidebar-bg: rgba(30, 32, 48, 0.98);
+            --text-dark: #2c3e50;
+            --text-light: #f8f9fa;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --card-radius: 16px;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Premium Glassmorphism Effects */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: var(--sidebar-bg);
+            color: var(--text-light);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+            flex-grow: 1;
+        }
+
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            color: var(--text-light);
+            border-radius: 12px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .nav-links a i {
+            margin-right: 12px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-links a.active {
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 15px rgba(135, 84, 233, 0.4);
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info {
+            text-align: right;
+            margin-right: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-role {
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 30px;
+        }
+
+        .stat-icon.low {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2) 0%, rgba(46, 204, 113, 0.8) 100%);
+            color: var(--success);
+        }
+
+        .stat-icon.medium {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.2) 0%, rgba(243, 156, 18, 0.8) 100%);
+            color: var(--warning);
+        }
+
+        .stat-icon.high {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.2) 0%, rgba(231, 76, 60, 0.8) 100%);
+            color: var(--danger);
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        /* Main Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(135, 84, 233, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: rgba(71, 118, 230, 0.1);
+            color: #4776E6;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+            border-bottom: 2px solid rgba(71, 118, 230, 0.2);
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        tr {
+            transition: var(--transition);
+        }
+
+        tr:hover {
+            background-color: rgba(71, 118, 230, 0.03);
+        }
+
+        tr:hover td {
+            transform: scale(1.01);
+        }
+
+        .risk-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 500;
+            font-size: 12px;
+            display: inline-block;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .risk-low {
+            background-color: var(--success);
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .risk-medium {
+            background-color: var(--warning);
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+        }
+
+        .risk-high {
+            background-color: var(--danger);
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .action-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .action-link i {
+            margin-right: 5px;
+        }
+
+        .action-link:hover {
+            color: #4776E6;
+            text-decoration: underline;
+        }
+
+        /* Form Styles */
+        .form-section {
+            display: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 500;
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4776E6;
+            box-shadow: 0 0 0 3px rgba(71, 118, 230, 0.2);
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            padding: 16px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            box-shadow: 0 6px 15px rgba(135, 84, 233, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(135, 84, 233, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            color: transparent;
+            border-radius: 12px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Chart Containers */
+        .chart-container {
+            position: relative;
+            height: 350px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Analytics Filters */
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #6c757d;
+        }
+
+        /* Settings Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid #4776E6;
+            color: #4776E6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Student Profile */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 36px;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #6c757d;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Risk Factors List */
+        .risk-factors {
+            margin-top: 20px;
+        }
+
+        .risk-factor {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .risk-factor i {
+            margin-right: 12px;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .risk-factor.low i {
+            color: var(--success);
+        }
+
+        .risk-factor.medium i {
+            color: var(--warning);
+        }
+
+        .risk-factor.high i {
+            color: var(--danger);
+        }
+
+        .risk-factor-text {
+            flex: 1;
+        }
+
+        .risk-factor-value {
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .toast.success i {
+            color: var(--success);
+        }
+
+        .toast.error i {
+            color: var(--danger);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                transform: translateX(0);
+            }
+           
+            .sidebar .logo-text,
+            .sidebar .nav-text {
+                display: none;
+            }
+           
+            .sidebar .logo-container {
+                text-align: center;
+                padding: 25px 0;
+            }
+           
+            .sidebar .logo i {
+                margin-right: 0;
+            }
+           
+            .sidebar .nav-links a {
+                justify-content: center;
+                padding: 16px;
+            }
+           
+            .sidebar .nav-links a i {
+                margin-right: 0;
+                font-size: 24px;
+            }
+           
+            .main-content {
+                margin-left: 80px;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+           
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            .main-content {
+                padding: 20px;
+                margin-left: 0;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 2000;
+                background: var(--primary-gradient);
+                color: white;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .card-actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4776E6;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: var(--primary-gradient);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .search-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Premium enhancements */
+        .premium-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z'/%3E%3C/svg%3E");
+            background-size: contain;
+            opacity: 0.7;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(71, 118, 230, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #4776E6;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="logo-text">AI DROUP OUT</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('prediction-form')">
+                    <i class="fas fa-brain"></i>
+                    <span class="nav-text">AI Prediction</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('students')">
+                    <i class="fas fa-users"></i>
+                    <span class="nav-text">Students</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span class="nav-text">Analytics</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>AI DROUP OUT v2.0</p>
+            <p>© 2023 All Rights Reserved</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1 class="page-title">Student Retention Intelligence Dashboard</h1>
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-name">Mr.SIDDARTH</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+                <div class="user-avatar">S</div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-container">
+            <div class="stat-card animated">
+                <div class="stat-icon low">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="low-risk-count">142</div>
+                    <div class="stat-title">Low Risk Students</div>
+                </div>
+            </div>
+
+            <div class="stat-card animated delay-1">
+                <div class="stat-icon medium">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="medium-risk-count">56</div>
+                    <div class="stat-title">Medium Risk Cases</div>
+                </div>
+            </div>
+
+            <div class="stat-card animated delay-2">
+                <div class="stat-icon high">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="high-risk-count">23</div>
+                    <div class="stat-title">High Risk Interventions</div>
+                </div>
+            </div>
+
+            <div class="stat-card animated delay-3">
+                <div class="stat-icon" style="background: linear-gradient(135deg, rgba(71, 118, 230, 0.2) 0%, rgba(71, 118, 230, 0.8) 100%); color: #4776E6;">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">87.3%</div>
+                    <div class="stat-title">Overall Retention Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div class="card" id="dashboard-section">
+            <div class="card-header">
+                <h2 class="card-title">Student Risk Overview</h2>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="exportStudentData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="btn btn-primary" onclick="showSection('prediction-form')">
+                        <i class="fas fa-plus"></i> New Prediction
+                    </button>
+                </div>
+            </div>
+
+            <p id="loading-message">Loading student data...</p>
+            <div class="spinner" id="loading-spinner"></div>
+            <table id="student-table" style="display:none;">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Student ID</th>
+                        <th>Risk Level</th>
+                        <th>Confidence</th>
+                        <th>Last Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    <!-- Data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Prediction Form Section -->
+        <div class="card form-section" id="prediction-form-section">
+            <div class="card-header">
+                <h2 class="card-title">AI-Powered Dropout Risk Assessment</h2>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="showSection('dashboard')">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Student Name</label>
+                    <input type="text" id="name" placeholder="e.g. John Doe" required />
+                </div>
+                <div class="form-group">
+                    <label for="studentId"><i class="fas fa-id-card"></i> Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g. S123456" required />
+                </div>
+                <div class="form-group">
+                    <label for="attendance"><i class="fas fa-calendar-check"></i> Attendance (%)</label>
+                    <input type="number" id="attendance" placeholder="e.g. 85" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="grade"><i class="fas fa-graduation-cap"></i> Average Grade (%)</label>
+                    <input type="number" id="grade" placeholder="e.g. 75" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="leetcode"><i class="fas fa-code"></i> LeetCode Score (0-100)</label>
+                    <input type="number" id="leetcode" placeholder="e.g. 50" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                    <label for="seminar"><i class="fas fa-chalkboard-teacher"></i> Seminar Status</label>
+                    <select id="seminar" required>
+                        <option value="pass">Pass</option>
+                        <option value="fail">Fail</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignments"><i class="fas fa-tasks"></i> Assignment Completion</label>
+                    <input type="text" id="assignments" placeholder="e.g. 1,1,0,1,1 (5 subjects)" required />
+                </div>
+                <div class="form-group">
+                    <label for="internalMarks"><i class="fas fa-chart-bar"></i> Internal Marks</label>
+                    <input type="text" id="internalMarks" placeholder="e.g. 78,65,80,55,60 (5 subjects)" required />
+                </div>
+                <div class="form-group">
+                    <label for="family_support"><i class="fas fa-home"></i> Family Support Level</label>
+                    <select id="family_support" required>
+                        <option value="High">High</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="financial_aid"><i class="fas fa-dollar-sign"></i> Financial Aid Received</label>
+                    <select id="financial_aid" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="internet_access"><i class="fas fa-wifi"></i> Consistent Internet Access</label>
+                    <select id="internet_access" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="extracurricular_activities"><i class="fas fa-running"></i> Extracurricular Activities</label>
+                    <select id="extracurricular_activities" required>
+                        <option value="High">High Involvement</option>
+                        <option value="Low">Low Involvement</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="commute_time"><i class="fas fa-car"></i> Daily Commute Time (minutes)</label>
+                    <input type="number" id="commute_time" placeholder="e.g. 30" min="0" required />
+                </div>
+                <div class="form-group">
+                    <label for="mental_health_status"><i class="fas fa-brain"></i> Mental Health Status</label>
+                    <select id="mental_health_status" required>
+                        <option value="Good">Good</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="history_of_arrears"><i class="fas fa-exclamation-triangle"></i> History of Arrears</label>
+                    <input type="number" id="history_of_arrears" placeholder="e.g. 0" min="0" required />
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="submitPrediction()">
+                <i class="fas fa-brain"></i> Predict Dropout Risk
+            </button>
+
+            <div id="prediction-result" class="result"></div>
+            <div id="risk-factors" class="risk-factors" style="display: none;"></div>
+        </div>
+
+        <!-- Students Section -->
+        <div class="card form-section" id="students-section">
+            <div class="card-header">
+                <h2 class="card-title">Student Management</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="showAddStudentModal()">
+                        <i class="fas fa-plus"></i> Add Student
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportStudentData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="student-search" placeholder="Search students by name, ID, or risk level..." onkeyup="filterStudents()">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Risk Level</label>
+                    <select id="risk-filter" onchange="filterStudents()">
+                        <option value="all">All Students</option>
+                        <option value="Low">Low Risk</option>
+                        <option value="Medium">Medium Risk</option>
+                        <option value="High">High Risk</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort By</label>
+                    <select id="sort-by" onchange="sortStudents()">
+                        <option value="recent">Recently Added</option>
+                        <option value="name">Name (A-Z)</option>
+                        <option value="risk">Risk Level</option>
+                        <option value="attendance">Attendance</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Program</label>
+                    <select id="program-filter" onchange="filterStudents()">
+                        <option value="all">All Programs</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business">Business</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="students-list">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>ID</th>
+                            <th>Program</th>
+                            <th>Risk Level</th>
+                            <th>Attendance</th>
+                            <th>Last Activity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body">
+                        <!-- Student data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="card form-section" id="analytics-section">
+            <div class="card-header">
+                <h2 class="card-title">Advanced Analytics</h2>
+                <div class="card-actions">
+                    <button class="btn btn-secondary" onclick="exportAnalyticsData()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                    <button class="btn btn-primary" onclick="refreshAnalytics()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Time Range</label>
+                    <select id="time-range">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                        <option>Last Year</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Program</label>
+                    <select id="analytics-program-filter">
+                        <option>All Programs</option>
+                        <option>Computer Science</option>
+                        <option>Engineering</option>
+                        <option>Business</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Metric</label>
+                    <select id="analytics-metric">
+                        <option>Risk Distribution</option>
+                        <option>Attendance Trends</option>
+                        <option>Grade Performance</option>
+                        <option>Intervention Success</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="card">
+                    <h3 class="card-title">Risk Level Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="riskDistributionChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Retention Rate Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="retentionTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Factors Contributing to Dropout Risk</h3>
+                    <div class="chart-container">
+                        <canvas id="factorsChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Intervention Success Rate</h3>
+                    <div class="chart-container">
+                        <canvas id="interventionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Predictive Insights</h3>
+                <p>Based on the logistic regression model analysis, the following factors have the highest impact on student dropout risk:</p>
+                <ul style="margin: 15px 0 15px 30px;">
+                    <li>Attendance rate below 70% increases dropout risk by 3.2x</li>
+                    <li>Average grade below 60% increases risk by 2.8x</li>
+                    <li>Lack of family support increases risk by 2.5x</li>
+                    <li>Poor mental health status increases risk by 2.3x</li>
+                </ul>
+                <p>Recommended interventions for at-risk students:</p>
+                <ul style="margin: 15px 0 15px 30px;">
+                    <li>Weekly check-ins with academic advisors</li>
+                    <li>Personalized tutoring sessions</li>
+                    <li>Mental health support services</li>
+                    <li>Peer mentorship programs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="card form-section" id="settings-section">
+            <div class="card-header">
+                <h2 class="card-title">System Settings</h2>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" onclick="changeTab('general')">General</div>
+                <div class="tab" onclick="changeTab('notifications')">Notifications</div>
+                <div class="tab" onclick="changeTab('model')">AI Model</div>
+                <div class="tab" onclick="changeTab('users')">Users</div>
+            </div>
+
+            <div id="general-tab" class="tab-content active">
+                <h3>General Settings</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="institution-name">Institution Name</label>
+                        <input type="text" id="institution-name" value="University of Technology" />
+                    </div>
+                    <div class="form-group">
+                        <label for="academic-term">Current Academic Term</label>
+                        <input type="text" id="academic-term" value="Fall 2023" />
+                    </div>
+                    <div class="form-group">
+                        <label for="timezone">Timezone</label>
+                        <select id="timezone">
+                            <option>Eastern Time (ET)</option>
+                            <option>Central Time (CT)</option>
+                            <option>Mountain Time (MT)</option>
+                            <option selected>Pacific Time (PT)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date-format">Date Format</label>
+                        <select id="date-format">
+                            <option>MM/DD/YYYY</option>
+                            <option selected>DD/MM/YYYY</option>
+                            <option>YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3>Risk Threshold Configuration</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="low-threshold">Low Risk Threshold (%)</label>
+                        <input type="number" id="low-threshold" value="15" min="0" max="100" />
+                    </div>
+                    <div class="form-group">
+                        <label for="medium-threshold">Medium Risk Threshold (%)</label>
+                        <input type="number" id="medium-threshold" value="40" min="0" max="100" />
+                    </div>
+                    <div class="form-group">
+                        <label for="high-threshold">High Risk Threshold (%)</label>
+                        <input type="number" id="high-threshold" value="70" min="0" max="100" />
+                    </div>
+                </div>
+            </div>
+
+            <div id="notifications-tab" class="tab-content">
+                <h3>Notification Preferences</h3>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center;">
+                        <span style="flex: 1;">Email Notifications</span>
+                        <label class="switch">
+                            <input type="checkbox" id="email-notifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center;">
+                        <span style="flex: 1;">Push Notifications</span>
+                        <label class="switch">
+                            <input type="checkbox" id="push-notifications" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center;">
+                        <span style="flex: 1;">High Risk Alerts</span>
+                        <label class="switch">
+                            <input type="checkbox" id="high-risk-alerts" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center;">
+                        <span style="flex: 1;">Weekly Reports</span>
+                        <label class="switch">
+                            <input type="checkbox" id="weekly-reports">
+                            <span class="slider"></span>
+                        </label>
+                    </label>
+                </div>
+
+                <h3>Alert Recipients</h3>
+                <div class="form-group">
+                    <label for="alert-emails">Email Addresses for Alerts (comma separated)</label>
+                    <textarea id="alert-emails" rows="3">admin@university.edu,retention-team@university.edu</textarea>
+                </div>
+            </div>
+
+            <div id="model-tab" class="tab-content">
+                <h3>AI Model Configuration</h3>
+                <div class="form-group">
+                    <label for="model-version">Current Model Version</label>
+                    <input type="text" id="model-version" value="Logistic Regression v2.3" disabled />
+                </div>
+                <div class="form-group">
+                    <label for="model-accuracy">Model Accuracy</label>
+                    <input type="text" id="model-accuracy" value="87.4%" disabled />
+                </div>
+                <div class="form-group">
+                    <label for="retraining-schedule">Retraining Schedule</label>
+                    <select id="retraining-schedule">
+                        <option>Monthly</option>
+                        <option selected>Quarterly</option>
+                        <option>Twice per Year</option>
+                        <option>Yearly</option>
+                    </select>
+                </div>
+
+                <h3>Feature Weights</h3>
+                <p>The following features are used in the logistic regression model with their relative importance:</p>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="weight-attendance">Attendance Weight</label>
+                        <input type="text" id="weight-attendance" value="0.32" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label for="weight-grade">Average Grade Weight</label>
+                        <input type="text" id="weight-grade" value="0.28" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label for="weight-family">Family Support Weight</label>
+                        <input type="text" id="weight-family" value="0.15" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label for="weight-mental">Mental Health Weight</label>
+                        <input type="text" id="weight-mental" value="0.12" disabled />
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary">
+                    <i class="fas fa-sync"></i> Retrain Model Now
+                </button>
+            </div>
+
+            <div id="users-tab" class="tab-content">
+                <h3>User Management</h3>
+                <button class="btn btn-primary" style="margin-bottom: 20px;" onclick="showAddUserModal()">
+                    <i class="fas fa-plus"></i> Add New User
+                </button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Last Login</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Users will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student View Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Student Profile</h2>
+                <button class="modal-close" onclick="closeModal('studentModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="studentModalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('studentModal')">Close</button>
+                <button class="btn btn-primary" id="studentModalEditBtn">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal" id="addStudentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New Student</h2>
+                <button class="modal-close" onclick="closeModal('addStudentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="new-student-name" placeholder="Enter student's full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="new-student-id" placeholder="Enter student ID">
+                    </div>
+                    <div class="form-group">
+                        <label>Program</label>
+                        <select id="new-student-program">
+                            <option>Computer Science</option>
+                            <option>Engineering</option>
+                            <option>Business</option>
+                            <option>Arts</option>
+                            <option>Science</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="new-student-email" placeholder="Enter student's email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="new-student-phone" placeholder="Enter student's phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Enrollment Date</label>
+                        <input type="date" id="new-student-enrollment">
+                    </div>
+                    <div class="form-group">
+                        <label>Attendance (%)</label>
+                        <input type="number" id="new-student-attendance" min="0" max="100" placeholder="e.g. 85">
+                    </div>
+                    <div class="form-group">
+                        <label>Average Grade (%)</label>
+                        <input type="number" id="new-student-grade" min="0" max="100" placeholder="e.g. 75">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addStudentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addNewStudent()">Add Student</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add New User</h2>
+                <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="new-user-name" placeholder="Enter user's full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="new-user-email" placeholder="Enter user's email">
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="new-user-role">
+                            <option>Administrator</option>
+                            <option>Advisor</option>
+                            <option>Faculty</option>
+                            <option>Counselor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="new-user-password" placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="new-user-confirm-password" placeholder="Confirm password">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addNewUser()">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        let allStudents = [];
+        let allUsers = [];
+       
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Load data from localStorage or use sample data
+            loadStudents();
+            loadUsers();
+           
+            // Initialize charts
+            initCharts();
+           
+            // Show dashboard by default
+            showSection('dashboard');
+        }
+
+        function loadStudents() {
+            const savedStudents = localStorage.getItem('students');
+            if (savedStudents) {
+                allStudents = JSON.parse(savedStudents);
+                updateStudentDashboard();
+                populateStudentsTable();
+            } else {
+                // Use sample data if no saved data
+                allStudents = [
+                    {
+                        student_info: {
+                            name: "Siddarth TK",
+                            student_id: "23ucs177",
+                            program: "Computer Science",
+                            email: "siddarths714@gmail.com",
+                            phone: "+91 9384160358",
+                            enrollment_date: "2022-09-01"
+                        },
+                        metrics: {
+                            attendance: 95,
+                            grade: 88
+                        },
+                        prediction: {
+                            risk_level: "Low",
+                            confidence: 0.92
+                        },
+                        timestamp: "2023-10-15T08:30:00Z",
+                        record_id: "rec001",
+                        status: "Active",
+                        last_activity: "2 days ago"
+                    },
+                    {
+                        student_info: {
+                            name: "James Wilson",
+                            student_id: "S12346",
+                            program: "Engineering",
+                            email: "james.wilson@university.edu",
+                            phone: "+1 (555) 234-5678",
+                            enrollment_date: "2021-09-01"
+                        },
+                        metrics: {
+                            attendance: 78,
+                            grade: 72
+                        },
+                        prediction: {
+                            risk_level: "Medium",
+                            confidence: 0.65
+                        },
+                        timestamp: "2023-10-14T09:15:00Z",
+                        record_id: "rec002",
+                        status: "Active",
+                        last_activity: "5 days ago"
+                    },
+                    {
+                        student_info: {
+                            name: "Sophia Martinez",
+                            student_id: "S12347",
+                            program: "Business",
+                            email: "sophia.martinez@university.edu",
+                            phone: "+1 (555) 345-6789",
+                            enrollment_date: "2022-01-15"
+                        },
+                        metrics: {
+                            attendance: 62,
+                            grade: 65
+                        },
+                        prediction: {
+                            risk_level: "High",
+                            confidence: 0.78
+                        },
+                        timestamp: "2023-10-13T14:20:00Z",
+                        record_id: "rec003",
+                        status: "At Risk",
+                        last_activity: "1 week ago"
+                    },
+                    {
+                        student_info: {
+                            name: "Michael Chen",
+                            student_id: "S12348",
+                            program: "Computer Science",
+                            email: "michael.chen@university.edu",
+                            phone: "+1 (555) 456-7890",
+                            enrollment_date: "2023-01-10"
+                        },
+                        metrics: {
+                            attendance: 92,
+                            grade: 85
+                        },
+                        prediction: {
+                            risk_level: "Low",
+                            confidence: 0.88
+                        },
+                        timestamp: "2023-10-12T11:45:00Z",
+                        record_id: "rec004",
+                        status: "Active",
+                        last_activity: "Today"
+                    },
+                    {
+                        student_info: {
+                            name: "Olivia Davis",
+                            student_id: "S12349",
+                            program: "Engineering",
+                            email: "olivia.davis@university.edu",
+                            phone: "+1 (555) 567-8901",
+                            enrollment_date: "2021-09-01"
+                        },
+                        metrics: {
+                            attendance: 75,
+                            grade: 68
+                        },
+                        prediction: {
+                            risk_level: "Medium",
+                            confidence: 0.59
+                        },
+                        timestamp: "2023-10-11T16:30:00Z",
+                        record_id: "rec005",
+                        status: "Active",
+                        last_activity: "3 days ago"
+                    }
+                ];
+                localStorage.setItem('students', JSON.stringify(allStudents));
+                updateStudentDashboard();
+                populateStudentsTable();
+            }
+        }
+
+        function loadUsers() {
+            const savedUsers = localStorage.getItem('users');
+            if (savedUsers) {
+                allUsers = JSON.parse(savedUsers);
+                populateUsersTable();
+            } else {
+                // Default users
+                allUsers = [
+                    {
+                        name: "Dr. Sarah Johnson",
+                        email: "s.johnson@university.edu",
+                        role: "Administrator",
+                        lastLogin: "Today",
+                        status: "Active"
+                    },
+                    {
+                        name: "Prof. Michael Chen",
+                        email: "m.chen@university.edu",
+                        role: "Advisor",
+                        lastLogin: "2 days ago",
+                        status: "Active"
+                    },
+                    {
+                        name: "Dr. Emily Williams",
+                        email: "e.williams@university.edu",
+                        role: "Faculty",
+                        lastLogin: "1 week ago",
+                        status: "Active"
+                    },
+                    {
+                        name: "Mr. Robert Kim",
+                        email: "r.kim@university.edu",
+                        role: "Counselor",
+                        lastLogin: "3 weeks ago",
+                        status: "Inactive"
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(allUsers));
+                populateUsersTable();
+            }
+        }
+
+        function updateStudentDashboard() {
+            // Update stats counts
+            const lowRiskCount = allStudents.filter(student => student.prediction.risk_level === "Low").length;
+            const mediumRiskCount = allStudents.filter(student => student.prediction.risk_level === "Medium").length;
+            const highRiskCount = allStudents.filter(student => student.prediction.risk_level === "High").length;
+           
+            document.getElementById('low-risk-count').textContent = lowRiskCount;
+            document.getElementById('medium-risk-count').textContent = mediumRiskCount;
+            document.getElementById('high-risk-count').textContent = highRiskCount;
+           
+            // Update dashboard table
+            const tableBody = document.getElementById('student-table-body');
+            tableBody.innerHTML = '';
+           
+            if (allStudents.length === 0) {
+                document.getElementById('loading-message').textContent = 'No student records found.';
+                document.getElementById('student-table').style.display = 'none';
+                return;
+            }
+           
+            document.getElementById('loading-message').style.display = 'none';
+            document.getElementById('loading-spinner').style.display = 'none';
+            document.getElementById('student-table').style.display = 'table';
+
+            allStudents.forEach(student => {
+                const row = document.createElement('tr');
+                const riskLevel = student.prediction.risk_level;
+                let riskClass = '';
+               
+                if (riskLevel === 'Low') riskClass = 'risk-low';
+                else if (riskLevel === 'Medium') riskClass = 'risk-medium';
+                else if (riskLevel === 'High') riskClass = 'risk-high';
+
+                row.innerHTML = `
+                    <td>${student.student_info.name}</td>
+                    <td>${student.student_info.student_id}</td>
+                    <td><span class="risk-pill ${riskClass}">${riskLevel}</span></td>
+                    <td>${(student.prediction.confidence * 100).toFixed(2)}%</td>
+                    <td>${new Date(student.timestamp).toLocaleDateString()}</td>
+                    <td>
+                        <a href="#" class="action-link" onclick="viewStudent('${student.student_info.student_id}')"><i class="fas fa-eye"></i> View</a>
+                        <a href="#" class="action-link" onclick="editStudent('${student.student_info.student_id}')"><i class="fas fa-edit"></i> Edit</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function populateStudentsTable() {
+            const tableBody = document.getElementById('students-table-body');
+            tableBody.innerHTML = '';
+           
+            allStudents.forEach(student => {
+                const riskLevel = student.prediction.risk_level;
+                let riskClass = '';
+               
+                if (riskLevel === 'Low') riskClass = 'risk-low';
+                else if (riskLevel === 'Medium') riskClass = 'risk-medium';
+                else if (riskLevel === 'High') riskClass = 'risk-high';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.student_info.name}</td>
+                    <td>${student.student_info.student_id}</td>
+                    <td>${student.student_info.program}</td>
+                    <td><span class="risk-pill ${riskClass}">${riskLevel}</span></td>
+                    <td>${student.metrics.attendance}%</td>
+                    <td>${student.last_activity}</td>
+                    <td>
+                        <a href="#" class="action-link" onclick="viewStudent('${student.student_info.student_id}')"><i class="fas fa-eye"></i> View</a>
+                        <a href="#" class="action-link" onclick="editStudent('${student.student_info.student_id}')"><i class="fas fa-edit"></i> Edit</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function populateUsersTable() {
+            const tableBody = document.getElementById('users-table-body');
+            tableBody.innerHTML = '';
+           
+            allUsers.forEach(user => {
+                const row = document.createElement('tr');
+                const statusColor = user.status === 'Active' ? 'var(--success)' : 'var(--warning)';
+               
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td>${user.lastLogin}</td>
+                    <td><span style="color: ${statusColor};">${user.status}</span></td>
+                    <td>
+                        <a href="#" class="action-link" onclick="editUser('${user.email}')"><i class="fas fa-edit"></i> Edit</a>
+                        <a href="#" class="action-link" onclick="deleteUser('${user.email}')" style="color: var(--danger);"><i class="fas fa-trash"></i> Delete</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.style.display = 'none';
+            });
+           
+            // Show the selected section
+            document.getElementById(sectionId + '-section').style.display = 'block';
+           
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+           
+            // Find and activate the correct navigation link
+            const navItems = document.querySelectorAll('.nav-links a');
+            for (let i = 0; i < navItems.length; i++) {
+                if (navItems[i].getAttribute('onclick').includes(sectionId)) {
+                    navItems[i].classList.add('active');
+                    break;
+                }
+            }
+
+            // If analytics section is shown, refresh charts
+            if (sectionId === 'analytics') {
+                setTimeout(initCharts, 100);
+            }
+        }
+
+        function changeTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+           
+            // Deactivate all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+           
+            // Activate selected tab
+            document.getElementById(tabId + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function initCharts() {
+            // Risk Distribution Chart
+            const riskCtx = document.getElementById('riskDistributionChart').getContext('2d');
+            if (window.riskChart) {
+                window.riskChart.destroy();
+            }
+           
+            const lowRiskCount = allStudents.filter(s => s.prediction.risk_level === "Low").length;
+            const mediumRiskCount = allStudents.filter(s => s.prediction.risk_level === "Medium").length;
+            const highRiskCount = allStudents.filter(s => s.prediction.risk_level === "High").length;
+           
+            window.riskChart = new Chart(riskCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                    datasets: [{
+                        data: [lowRiskCount, mediumRiskCount, highRiskCount],
+                        backgroundColor: [
+                            '#2ecc71',
+                            '#f39c12',
+                            '#e74c3c'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Retention Trend Chart
+            const retentionCtx = document.getElementById('retentionTrendChart').getContext('2d');
+            if (window.retentionChart) {
+                window.retentionChart.destroy();
+            }
+            window.retentionChart = new Chart(retentionCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Retention Rate (%)',
+                        data: [82, 83, 84, 85, 85.5, 86, 86.5, 87, 87.3, 87.5, 87.7, 87.8],
+                        borderColor: '#4776E6',
+                        backgroundColor: 'rgba(71, 118, 230, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 80,
+                            max: 90
+                        }
+                    }
+                }
+            });
+
+            // Factors Chart
+            const factorsCtx = document.getElementById('factorsChart').getContext('2d');
+            if (window.factorsChart) {
+                window.factorsChart.destroy();
+            }
+            window.factorsChart = new Chart(factorsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Low Attendance', 'Poor Grades', 'No Family Support', 'Mental Health', 'Financial Issues', 'No Extracurricular'],
+                    datasets: [{
+                        label: 'Impact on Dropout Risk',
+                        data: [3.2, 2.8, 2.5, 2.3, 2.1, 1.8],
+                        backgroundColor: '#8E54E9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Risk Multiplier'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Intervention Chart
+            const interventionCtx = document.getElementById('interventionChart').getContext('2d');
+            if (window.interventionChart) {
+                window.interventionChart.destroy();
+            }
+            window.interventionChart = new Chart(interventionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Academic Advising', 'Tutoring', 'Mental Health Support', 'Peer Mentoring', 'Financial Aid', 'Family Outreach'],
+                    datasets: [{
+                        label: 'Success Rate (%)',
+                        data: [78, 82, 75, 80, 85, 70],
+                        backgroundColor: '#43cea2'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Success Rate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function viewStudent(studentId) {
+            const student = allStudents.find(s => s.student_info.student_id === studentId);
+            if (!student) {
+                showToast('Student not found!', 'error');
+                return;
+            }
+           
+            const modalBody = document.getElementById('studentModalBody');
+            modalBody.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${student.student_info.name.charAt(0)}</div>
+                    <div class="profile-info">
+                        <h2>${student.student_info.name}</h2>
+                        <p>${student.student_info.program} • ${student.student_info.student_id}</p>
+                    </div>
+                </div>
+               
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="text" value="${student.student_info.email}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" value="${student.student_info.phone}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Enrollment Date</label>
+                        <input type="text" value="${student.student_info.enrollment_date}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <input type="text" value="${student.status}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Attendance</label>
+                        <input type="text" value="${student.metrics.attendance}%" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Average Grade</label>
+                        <input type="text" value="${student.metrics.grade}%" disabled>
+                    </div>
+                </div>
+               
+                <h3>Risk Assessment</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Risk Level</label>
+                        <input type="text" value="${student.prediction.risk_level}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Confidence</label>
+                        <input type="text" value="${(student.prediction.confidence * 100).toFixed(2)}%" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Assessment</label>
+                        <input type="text" value="${new Date(student.timestamp).toLocaleDateString()}" disabled>
+                    </div>
+                </div>
+            `;
+           
+            document.getElementById('studentModalEditBtn').style.display = 'block';
+            document.getElementById('studentModalEditBtn').onclick = () => editStudent(studentId);
+            openModal('studentModal');
+        }
+
+        function editStudent(studentId) {
+            const student = allStudents.find(s => s.student_info.student_id === studentId);
+            if (!student) {
+                showToast('Student not found!', 'error');
+                return;
+            }
+           
+            const modalBody = document.getElementById('studentModalBody');
+            modalBody.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-avatar">${student.student_info.name.charAt(0)}</div>
+                    <div class="profile-info">
+                        <h2>${student.student_info.name}</h2>
+                        <p>${student.student_info.program} • ${student.student_info.student_id}</p>
+                    </div>
+                </div>
+               
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="text" id="edit-student-email" value="${student.student_info.email}">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="edit-student-phone" value="${student.student_info.phone}">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="edit-student-status">
+                            <option ${student.status === 'Active' ? 'selected' : ''}>Active</option>
+                            <option ${student.status === 'At Risk' ? 'selected' : ''}>At Risk</option>
+                            <option ${student.status === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Attendance (%)</label>
+                        <input type="number" id="edit-student-attendance" value="${student.metrics.attendance}" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Average Grade (%)</label>
+                        <input type="number" id="edit-student-grade" value="${student.metrics.grade}" min="0" max="100">
+                    </div>
+                </div>
+               
+                <h3>Intervention Plan</h3>
+                <div class="form-group">
+                    <textarea id="edit-student-intervention" rows="4" placeholder="Enter intervention plan for this student...">${student.intervention_plan || ''}</textarea>
+                </div>
+            `;
+           
+            document.getElementById('studentModalEditBtn').style.display = 'none';
+           
+            // Update modal footer with save button
+            const modalFooter = document.querySelector('#studentModal .modal-footer');
+            modalFooter.innerHTML = `
+                <button class="btn btn-secondary" onclick="closeModal('studentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="saveStudentChanges('${studentId}')">Save Changes</button>
+            `;
+           
+            openModal('studentModal');
+        }
+
+        function saveStudentChanges(studentId) {
+            const studentIndex = allStudents.findIndex(s => s.student_info.student_id === studentId);
+            if (studentIndex === -1) {
+                showToast('Student not found!', 'error');
+                return;
+            }
+           
+            // Update student data
+            allStudents[studentIndex].student_info.email = document.getElementById('edit-student-email').value;
+            allStudents[studentIndex].student_info.phone = document.getElementById('edit-student-phone').value;
+            allStudents[studentIndex].status = document.getElementById('edit-student-status').value;
+            allStudents[studentIndex].metrics.attendance = parseInt(document.getElementById('edit-student-attendance').value);
+            allStudents[studentIndex].metrics.grade = parseInt(document.getElementById('edit-student-grade').value);
+            allStudents[studentIndex].intervention_plan = document.getElementById('edit-student-intervention').value;
+           
+            // Save to localStorage
+            localStorage.setItem('students', JSON.stringify(allStudents));
+           
+            // Update UI
+            updateStudentDashboard();
+            populateStudentsTable();
+           
+            showToast('Student information updated successfully!', 'success');
+            closeModal('studentModal');
+        }
+
+        function showAddStudentModal() {
+            // Clear any previous values
+            document.getElementById('new-student-name').value = '';
+            document.getElementById('new-student-id').value = '';
+            document.getElementById('new-student-email').value = '';
+            document.getElementById('new-student-phone').value = '';
+            document.getElementById('new-student-attendance').value = '';
+            document.getElementById('new-student-grade').value = '';
+            document.getElementById('new-student-enrollment').value = '';
+           
+            openModal('addStudentModal');
+        }
+
+        function addNewStudent() {
+            const name = document.getElementById('new-student-name').value;
+            const id = document.getElementById('new-student-id').value;
+            const program = document.getElementById('new-student-program').value;
+            const email = document.getElementById('new-student-email').value;
+            const phone = document.getElementById('new-student-phone').value;
+            const attendance = parseInt(document.getElementById('new-student-attendance').value);
+            const grade = parseInt(document.getElementById('new-student-grade').value);
+            const enrollment = document.getElementById('new-student-enrollment').value;
+           
+            // Validate inputs
+            if (!name || !id || !email || isNaN(attendance) || isNaN(grade)) {
+                showToast('Please fill in all required fields with valid data.', 'error');
+                return;
+            }
+           
+            // Check if student ID already exists
+            if (allStudents.some(s => s.student_info.student_id === id)) {
+                showToast('Student ID already exists!', 'error');
+                return;
+            }
+           
+            // Calculate risk level based on attendance and grade
+            let riskLevel = "Low";
+            let confidence = 0.85;
+           
+            if (attendance < 70 || grade < 60) {
+                riskLevel = "High";
+                confidence = 0.78;
+            } else if (attendance < 80 || grade < 70) {
+                riskLevel = "Medium";
+                confidence = 0.65;
+            }
+           
+            // Create new student object
+            const newStudent = {
+                student_info: {
+                    name: name,
+                    student_id: id,
+                    program: program,
+                    email: email,
+                    phone: phone,
+                    enrollment_date: enrollment || new Date().toISOString().split('T')[0]
+                },
+                metrics: {
+                    attendance: attendance,
+                    grade: grade
+                },
+                prediction: {
+                    risk_level: riskLevel,
+                    confidence: confidence
+                },
+                timestamp: new Date().toISOString(),
+                record_id: "rec" + (allStudents.length + 1).toString().padStart(3, '0'),
+                status: "Active",
+                last_activity: "Today"
+            };
+           
+            // Add to students array
+            allStudents.push(newStudent);
+           
+            // Save to localStorage
+            localStorage.setItem('students', JSON.stringify(allStudents));
+           
+            // Update UI
+            updateStudentDashboard();
+            populateStudentsTable();
+           
+            showToast('Student added successfully!', 'success');
+            closeModal('addStudentModal');
+        }
+
+        function showAddUserModal() {
+            // Clear any previous values
+            document.getElementById('new-user-name').value = '';
+            document.getElementById('new-user-email').value = '';
+            document.getElementById('new-user-password').value = '';
+            document.getElementById('new-user-confirm-password').value = '';
+           
+            openModal('addUserModal');
+        }
+
+        function addNewUser() {
+            const name = document.getElementById('new-user-name').value;
+            const email = document.getElementById('new-user-email').value;
+            const role = document.getElementById('new-user-role').value;
+            const password = document.getElementById('new-user-password').value;
+            const confirmPassword = document.getElementById('new-user-confirm-password').value;
+           
+            // Validate inputs
+            if (!name || !email || !password) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+           
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+           
+            // Check if user email already exists
+            if (allUsers.some(u => u.email === email)) {
+                showToast('User with this email already exists!', 'error');
+                return;
+            }
+           
+            // Create new user object
+            const newUser = {
+                name: name,
+                email: email,
+                role: role,
+                lastLogin: "Never",
+                status: "Active"
+            };
+           
+            // Add to users array
+            allUsers.push(newUser);
+           
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(allUsers));
+           
+            // Update UI
+            populateUsersTable();
+           
+            showToast('User added successfully!', 'success');
+            closeModal('addUserModal');
+        }
+
+        function editUser(email) {
+            // Find user by email
+            const user = allUsers.find(u => u.email === email);
+            if (!user) {
+                showToast('User not found!', 'error');
+                return;
+            }
+           
+            // For simplicity, we'll just show an alert
+            alert(`Edit user functionality would open a form to edit ${user.name}`);
+            // In a real application, you would implement a proper edit form
+        }
+
+        function deleteUser(email) {
+            if (!confirm('Are you sure you want to delete this user?')) {
+                return;
+            }
+           
+            // Remove user from array
+            allUsers = allUsers.filter(u => u.email !== email);
+           
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(allUsers));
+           
+            // Update UI
+            populateUsersTable();
+           
+            showToast('User deleted successfully!', 'success');
+        }
+
+        function saveSettings() {
+            // In a real application, you would save these settings to a server
+            showToast('Settings saved successfully!', 'success');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+           
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+
+        async function submitPrediction() {
+            const resultBox = document.getElementById("prediction-result");
+            const riskFactorsBox = document.getElementById("risk-factors");
+            resultBox.className = "result loading";
+            resultBox.innerHTML = "Analyzing student data with AI...";
+            riskFactorsBox.style.display = "none";
+
+            // Gather all form data
+            const studentData = {
+                name: document.getElementById('name').value,
+                student_id: document.getElementById('studentId').value,
+                attendance: parseInt(document.getElementById("attendance").value),
+                grade: parseInt(document.getElementById("grade").value),
+                leetcode: parseInt(document.getElementById("leetcode").value),
+                seminar: document.getElementById("seminar").value,
+                assignments: document.getElementById("assignments").value.split(",").map(val => parseInt(val.trim())),
+                internalMarks: document.getElementById("internalMarks").value.split(",").map(val => parseInt(val.trim())),
+                family_support: document.getElementById("family_support").value,
+                financial_aid: parseInt(document.getElementById("financial_aid").value),
+                internet_access: parseInt(document.getElementById("internet_access").value),
+                extracurricular_activities: document.getElementById("extracurricular_activities").value,
+                commute_time: parseInt(document.getElementById("commute_time").value),
+                mental_health_status: document.getElementById("mental_health_status").value,
+                history_of_arrears: parseInt(document.getElementById("history_of_arrears").value)
+            };
+
+            // Simple validation
+            if (!studentData.name || !studentData.student_id || isNaN(studentData.attendance) ||
+                isNaN(studentData.grade) || isNaN(studentData.leetcode) || studentData.assignments.some(isNaN) ||
+                studentData.internalMarks.some(isNaN) || isNaN(studentData.commute_time) ||
+                isNaN(studentData.history_of_arrears)) {
+               
+                resultBox.className = "result risk-high";
+                resultBox.innerHTML = "❌ Please fill in all fields with valid data.";
+                return;
+            }
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/predict_and_store`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(studentData),
+                });
+               
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+               
+                const result = await response.json();
+                const riskLevel = result.prediction.risk_level.toLowerCase();
+
+                resultBox.className = `result risk-${riskLevel}`;
+                resultBox.innerHTML = `
+                    <i class="fas fa-${riskLevel === 'high' ? 'exclamation-triangle' : 'check-circle'}"></i>
+                    Prediction Complete! Risk Level: <b>${result.prediction.risk_level}</b>
+                    with ${(result.prediction.confidence * 100).toFixed(2)}% confidence.
+                `;
+
+                // Add the student to our local storage
+                const newStudent = {
+                    student_info: {
+                        name: studentData.name,
+                        student_id: studentData.student_id,
+                        program: "Not specified", // You might want to add a field for this
+                        email: "",
+                        phone: "",
+                        enrollment_date: new Date().toISOString().split('T')[0]
+                    },
+                    metrics: {
+                        attendance: studentData.attendance,
+                        grade: studentData.grade
+                    },
+                    prediction: {
+                        risk_level: result.prediction.risk_level,
+                        confidence: result.prediction.confidence
+                    },
+                    timestamp: new Date().toISOString(),
+                    record_id: "rec" + (allStudents.length + 1).toString().padStart(3, '0'),
+                    status: "Active",
+                    last_activity: "Just now"
+                };
+               
+                allStudents.push(newStudent);
+                localStorage.setItem('students', JSON.stringify(allStudents));
+               
+                // Update UI
+                updateStudentDashboard();
+                populateStudentsTable();
+
+                // Display risk factors
+                displayRiskFactors(studentData, riskLevel);
+               
+                showToast('Prediction completed and student added to dashboard!', 'success');
+
+            } catch (error) {
+                console.error("Submission failed:", error);
+               
+                // Simulate a response if backend is not available
+                const attendance = studentData.attendance;
+                const grade = studentData.grade;
+               
+                let riskLevel = "low";
+                let confidence = 0.85;
+               
+                if (attendance < 70 || grade < 60) {
+                    riskLevel = "high";
+                    confidence = 0.78;
+                } else if (attendance < 80 || grade < 70) {
+                    riskLevel = "medium";
+                    confidence = 0.65;
+                }
+               
+                resultBox.className = `result risk-${riskLevel}`;
+                resultBox.innerHTML = `
+                    <i class="fas fa-${riskLevel === 'high' ? 'exclamation-triangle' : 'check-circle'}"></i>
+                    Prediction Complete! Risk Level: <b>${riskLevel.charAt(0).toUpperCase() + riskLevel.slice(1)} Risk</b>
+                    with ${(confidence * 100).toFixed(2)}% confidence.
+                    <br><small>(Simulated result - backend not available)</small>
+                `;
+               
+                // Add the student to our local storage
+                const newStudent = {
+                    student_info: {
+                        name: studentData.name,
+                        student_id: studentData.student_id,
+                        program: "Not specified",
+                        email: "",
+                        phone: "",
+                        enrollment_date: new Date().toISOString().split('T')[0]
+                    },
+                    metrics: {
+                        attendance: studentData.attendance,
+                        grade: studentData.grade
+                    },
+                    prediction: {
+                        risk_level: riskLevel.charAt(0).toUpperCase() + riskLevel.slice(1),
+                        confidence: confidence
+                    },
+                    timestamp: new Date().toISOString(),
+                    record_id: "rec" + (allStudents.length + 1).toString().padStart(3, '0'),
+                    status: "Active",
+                    last_activity: "Just now"
+                };
+               
+                allStudents.push(newStudent);
+                localStorage.setItem('students', JSON.stringify(allStudents));
+               
+                // Update UI
+                updateStudentDashboard();
+                populateStudentsTable();
+               
+                // Display risk factors
+                displayRiskFactors(studentData, riskLevel);
+               
+                showToast('Prediction completed and student added to dashboard!', 'success');
+            }
+        }
+
+        function displayRiskFactors(studentData, riskLevel) {
+            const riskFactorsBox = document.getElementById("risk-factors");
+            riskFactorsBox.innerHTML = "<h3>Key Risk Factors:</h3>";
+            riskFactorsBox.style.display = "block";
+           
+            const factors = [];
+           
+            // Analyze each factor
+            if (studentData.attendance < 70) {
+                factors.push({
+                    factor: "Low Attendance",
+                    value: `${studentData.attendance}%`,
+                    level: "high"
+                });
+            } else if (studentData.attendance < 80) {
+                factors.push({
+                    factor: "Moderate Attendance",
+                    value: `${studentData.attendance}%`,
+                    level: "medium"
+                });
+            }
+           
+            if (studentData.grade < 60) {
+                factors.push({
+                    factor: "Low Grades",
+                    value: `${studentData.grade}%`,
+                    level: "high"
+                });
+            } else if (studentData.grade < 70) {
+                factors.push({
+                    factor: "Moderate Grades",
+                    value: `${studentData.grade}%`,
+                    level: "medium"
+                });
+            }
+           
+            if (studentData.family_support === "Low") {
+                factors.push({
+                    factor: "Lack of Family Support",
+                    value: "Reported",
+                    level: "high"
+                });
+            }
+           
+            if (studentData.mental_health_status === "Poor") {
+                factors.push({
+                    factor: "Poor Mental Health",
+                    value: "Reported",
+                    level: "high"
+                });
+            } else if (studentData.mental_health_status === "Moderate") {
+                factors.push({
+                    factor: "Moderate Mental Health Concerns",
+                    value: "Reported",
+                    level: "medium"
+                });
+            }
+           
+            if (studentData.commute_time > 60) {
+                factors.push({
+                    factor: "Long Commute Time",
+                    value: `${studentData.commute_time} minutes`,
+                    level: "medium"
+                });
+            }
+           
+            if (studentData.history_of_arrears > 0) {
+                factors.push({
+                    factor: "History of Arrears",
+                    value: `${studentData.history_of_arrears} subjects`,
+                    level: studentData.history_of_arrears > 2 ? "high" : "medium"
+                });
+            }
+           
+            if (factors.length === 0) {
+                factors.push({
+                    factor: "No significant risk factors identified",
+                    value: "All parameters within acceptable ranges",
+                    level: "low"
+                });
+            }
+           
+            // Display factors
+            factors.forEach(factor => {
+                const factorEl = document.createElement('div');
+                factorEl.className = `risk-factor ${factor.level}`;
+                factorEl.innerHTML = `
+                    <i class="fas fa-${factor.level === 'high' ? 'exclamation-triangle' :
+                                      factor.level === 'medium' ? 'exclamation-circle' : 'check-circle'}"></i>
+                    <div class="risk-factor-text">${factor.factor}</div>
+                    <div class="risk-factor-value">${factor.value}</div>
+                `;
+                riskFactorsBox.appendChild(factorEl);
+            });
+           
+            // Add recommendations
+            if (riskLevel !== "low") {
+                const recommendations = document.createElement('div');
+                recommendations.innerHTML = `
+                    <h3 style="margin-top: 20px;">Recommended Interventions:</h3>
+                    <ul>
+                        <li>Schedule academic advising session</li>
+                        ${studentData.attendance < 80 ? '<li>Implement attendance monitoring</li>' : ''}
+                        ${studentData.grade < 70 ? '<li>Arrange tutoring support</li>' : ''}
+                        ${studentData.mental_health_status !== "Good" ? '<li>Refer to counseling services</li>' : ''}
+                        <li>Create personalized success plan</li>
+                    </ul>
+                `;
+                riskFactorsBox.appendChild(recommendations);
+            }
+        }
+
+        function filterStudents() {
+            const searchText = document.getElementById('student-search').value.toLowerCase();
+            const riskFilter = document.getElementById('risk-filter').value;
+            const programFilter = document.getElementById('program-filter').value;
+           
+            const filteredStudents = allStudents.filter(student => {
+                // Search filter
+                const matchesSearch = student.student_info.name.toLowerCase().includes(searchText) ||
+                                    student.student_info.student_id.toLowerCase().includes(searchText);
+               
+                // Risk filter
+                const matchesRisk = riskFilter === 'all' || student.prediction.risk_level === riskFilter;
+               
+                // Program filter
+                const matchesProgram = programFilter === 'all' || student.student_info.program === programFilter;
+               
+                return matchesSearch && matchesRisk && matchesProgram;
+            });
+           
+            // Update the table with filtered results
+            const tableBody = document.getElementById('students-table-body');
+            tableBody.innerHTML = '';
+           
+            filteredStudents.forEach(student => {
+                const riskLevel = student.prediction.risk_level;
+                let riskClass = '';
+               
+                if (riskLevel === 'Low') riskClass = 'risk-low';
+                else if (riskLevel === 'Medium') riskClass = 'risk-medium';
+                else if (riskLevel === 'High') riskClass = 'risk-high';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.student_info.name}</td>
+                    <td>${student.student_info.student_id}</td>
+                    <td>${student.student_info.program}</td>
+                    <td><span class="risk-pill ${riskClass}">${riskLevel}</span></td>
+                    <td>${student.metrics.attendance}%</td>
+                    <td>${student.last_activity}</td>
+                    <td>
+                        <a href="#" class="action-link" onclick="viewStudent('${student.student_info.student_id}')"><i class="fas fa-eye"></i> View</a>
+                        <a href="#" class="action-link" onclick="editStudent('${student.student_info.student_id}')"><i class="fas fa-edit"></i> Edit</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function sortStudents() {
+            const sortBy = document.getElementById('sort-by').value;
+           
+            let sortedStudents = [...allStudents];
+           
+            switch(sortBy) {
+                case 'name':
+                    sortedStudents.sort((a, b) => a.student_info.name.localeCompare(b.student_info.name));
+                    break;
+                case 'risk':
+                    // Custom sort order: High > Medium > Low
+                    const riskOrder = { 'High': 3, 'Medium': 2, 'Low': 1 };
+                    sortedStudents.sort((a, b) => riskOrder[b.prediction.risk_level] - riskOrder[a.prediction.risk_level]);
+                    break;
+                case 'attendance':
+                    sortedStudents.sort((a, b) => b.metrics.attendance - a.metrics.attendance);
+                    break;
+                case 'recent':
+                default:
+                    // Already sorted by recent by default
+                    break;
+            }
+           
+            // Update the table with sorted results
+            const tableBody = document.getElementById('students-table-body');
+            tableBody.innerHTML = '';
+           
+            sortedStudents.forEach(student => {
+                const riskLevel = student.prediction.risk_level;
+                let riskClass = '';
+               
+                if (riskLevel === 'Low') riskClass = 'risk-low';
+                else if (riskLevel === 'Medium') riskClass = 'risk-medium';
+                else if (riskLevel === 'High') riskClass = 'risk-high';
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.student_info.name}</td>
+                    <td>${student.student_info.student_id}</td>
+                    <td>${student.student_info.program}</td>
+                    <td><span class="risk-pill ${riskClass}">${riskLevel}</span></td>
+                    <td>${student.metrics.attendance}%</td>
+                    <td>${student.last_activity}</td>
+                    <td>
+                        <a href="#" class="action-link" onclick="viewStudent('${student.student_info.student_id}')"><i class="fas fa-eye"></i> View</a>
+                        <a href="#" class="action-link" onclick="editStudent('${student.student_info.student_id}')"><i class="fas fa-edit"></i> Edit</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function exportStudentData() {
+            // Prepare data for export
+            const data = allStudents.map(student => ({
+                'Student ID': student.student_info.student_id,
+                'Name': student.student_info.name,
+                'Program': student.student_info.program,
+                'Email': student.student_info.email,
+                'Phone': student.student_info.phone,
+                'Attendance': student.metrics.attendance + '%',
+                'Grade': student.metrics.grade + '%',
+                'Risk Level': student.prediction.risk_level,
+                'Confidence': (student.prediction.confidence * 100).toFixed(2) + '%',
+                'Status': student.status,
+                'Last Activity': student.last_activity,
+                'Enrollment Date': student.student_info.enrollment_date
+            }));
+           
+            // Convert to CSV
+            const csv = Papa.unparse(data);
+           
+            // Download CSV file
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'student_data.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+           
+            showToast('Student data exported successfully!', 'success');
+        }
+
+        function exportAnalyticsData() {
+            // Prepare analytics data for export
+            const data = {
+                'Risk Distribution': {
+                    'Low Risk': allStudents.filter(s => s.prediction.risk_level === "Low").length,
+                    'Medium Risk': allStudents.filter(s => s.prediction.risk_level === "Medium").length,
+                    'High Risk': allStudents.filter(s => s.prediction.risk_level === "High").length
+                },
+                'Average Attendance': Math.round(allStudents.reduce((sum, student) => sum + student.metrics.attendance, 0) / allStudents.length),
+                'Average Grade': Math.round(allStudents.reduce((sum, student) => sum + student.metrics.grade, 0) / allStudents.length),
+                'Total Students': allStudents.length
+            };
+           
+            // Convert to CSV
+            const csv = Papa.unparse([data]);
+           
+            // Download CSV file
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'analytics_data.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+           
+            showToast('Analytics data exported successfully!', 'success');
+        }
+
+        function refreshAnalytics() {
+            initCharts();
+            showToast('Analytics data refreshed!', 'success');
+        }
+    </script>
+</body>
+
+</html>

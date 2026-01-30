@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+dropout_model.pkl
+predictions.csv
+.env
